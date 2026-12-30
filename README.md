@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/MartinPirate/moodle-paygw_mpesa/actions/workflows/moodle-ci.yml/badge.svg)
 
-**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Beta (0.1.0)
+**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Beta (0.1.1)
 
 **Status (beta):** the Daraja integration is covered by unit tests (mocked HTTP) and by the built-in
 simulator, which runs the real callback and settlement code. Run it against the Daraja sandbox with
@@ -381,7 +381,7 @@ plugin validation, upgrade savepoints, Mustache, Grunt (AMD build and lint) and 
 
 ## Status and roadmap
 
-- **Beta (0.1.0).** The full flow runs in the simulator and is covered by unit tests with mocked HTTP.
+- **Beta (0.1.1).** The full flow runs in the simulator and is covered by unit tests with mocked HTTP.
   Test with your own Daraja sandbox app before taking live payments, and report anything that behaves
   differently against the real API.
 - **KES and Safaricom only.** Other M-Pesa markets and currencies are not supported.
