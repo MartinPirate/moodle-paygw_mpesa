@@ -1,0 +1,335 @@
+/* M-Pesa payment gateway. Brand green matches Safaricom M-PESA (#00a650). */
+.core_payment_gateways_modal .mpesa .icon {
+    height: 40px;
+    width: auto;
+    max-width: none;
+}
+
+.paygw-mpesa {
+    --mpesa-green: #00a650;
+    --mpesa-green-dark: #008a43;
+    --mpesa-red: #d93025;
+    font-size: 0.95rem;
+}
+
+.paygw-mpesa .paygw-mpesa-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.125rem;
+    margin-bottom: 1rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #f1fbf5 0%, #e3f6ea 100%);
+    border: 1px solid #cdeedb;
+}
+
+.paygw-mpesa .paygw-mpesa-summary .icon {
+    width: 96px;
+    height: 32px;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    font-size: inherit;
+}
+
+.paygw-mpesa .paygw-mpesa-summary-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.paygw-mpesa .paygw-mpesa-label {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #12321f;
+    letter-spacing: -0.01em;
+}
+
+.paygw-mpesa .paygw-mpesa-description {
+    color: #4b5d52;
+    font-size: 0.85rem;
+}
+
+.paygw-mpesa .paygw-mpesa-simulator {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    background: #fff8e1;
+    border: 1px dashed #e0b000;
+    color: #5c4500;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.paygw-mpesa .paygw-mpesa-simulator .badge {
+    background: #e0b000;
+    color: #2b2100;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.68rem;
+    padding: 0.3em 0.55em;
+}
+
+.paygw-mpesa .paygw-mpesa-field-label {
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: #1d2b23;
+}
+
+.paygw-mpesa .paygw-mpesa-phone {
+    position: relative;
+}
+
+.paygw-mpesa .paygw-mpesa-prefix {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    pointer-events: none;
+}
+
+.paygw-mpesa .paygw-mpesa-phone .form-control {
+    height: 3.1rem;
+    padding-left: 2.8rem;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    border-radius: 0.6rem;
+    border: 1.5px solid #cfd8d3;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.paygw-mpesa .paygw-mpesa-phone .form-control:focus {
+    border-color: var(--mpesa-green);
+    box-shadow: 0 0 0 0.2rem rgba(0, 166, 80, 0.18);
+}
+
+.paygw-mpesa .paygw-mpesa-phone .form-control.is-invalid {
+    border-color: var(--mpesa-red);
+    box-shadow: 0 0 0 0.2rem rgba(217, 48, 37, 0.12);
+}
+
+.paygw-mpesa .paygw-mpesa-hint {
+    margin: 0.4rem 0 1.1rem;
+    font-size: 0.8rem;
+    color: #6a7a71;
+}
+
+.paygw-mpesa .paygw-mpesa-hint.is-error {
+    color: var(--mpesa-red);
+    font-weight: 500;
+}
+
+.paygw-mpesa .paygw-mpesa-btn {
+    background: var(--mpesa-green);
+    border: 0;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.8rem 1rem;
+    border-radius: 0.6rem;
+    font-size: 1rem;
+    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0, 166, 80, 0.25);
+}
+
+.paygw-mpesa .paygw-mpesa-btn:hover,
+.paygw-mpesa .paygw-mpesa-btn:focus {
+    background: var(--mpesa-green-dark);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 166, 80, 0.3);
+}
+
+.paygw-mpesa .paygw-mpesa-btn:active {
+    transform: translateY(1px);
+}
+
+.paygw-mpesa .paygw-mpesa-btn:disabled {
+    opacity: 0.75;
+}
+
+.paygw-mpesa [data-step="waiting"],
+.paygw-mpesa [data-step="success"],
+.paygw-mpesa [data-step="failure"] {
+    text-align: center;
+    padding: 0.5rem 0.5rem 0.25rem;
+    animation: paygw-mpesa-in 0.25s ease-out;
+}
+
+.paygw-mpesa .paygw-mpesa-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0.9rem 0 0.4rem;
+    color: #12321f;
+}
+
+.paygw-mpesa .paygw-mpesa-text {
+    color: #44544b;
+    margin: 0 auto 1rem;
+    max-width: 22rem;
+}
+
+.paygw-mpesa .paygw-mpesa-status {
+    font-size: 0.82rem;
+    color: #6a7a71;
+    margin: 0.6rem 0 0.2rem;
+}
+
+.paygw-mpesa .paygw-mpesa-link {
+    color: var(--mpesa-green-dark);
+    font-size: 0.85rem;
+}
+
+.paygw-mpesa .paygw-mpesa-phone-anim {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin: 0.5rem auto 0;
+    border-radius: 50%;
+    background: #e8f7ee;
+    color: var(--mpesa-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.paygw-mpesa .paygw-mpesa-phone-anim svg {
+    position: relative;
+    z-index: 1;
+    animation: paygw-mpesa-buzz 2.4s ease-in-out infinite;
+}
+
+.paygw-mpesa .paygw-mpesa-phone-anim .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--mpesa-green);
+    opacity: 0;
+    animation: paygw-mpesa-ring 2s ease-out infinite;
+}
+
+.paygw-mpesa .paygw-mpesa-phone-anim .ring-2 {
+    animation-delay: 1s;
+}
+
+.paygw-mpesa .paygw-mpesa-progress {
+    height: 4px;
+    max-width: 16rem;
+    margin: 0 auto;
+    border-radius: 2px;
+    background: #e3ece7;
+    overflow: hidden;
+}
+
+.paygw-mpesa .paygw-mpesa-progress span {
+    display: block;
+    width: 35%;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--mpesa-green);
+    animation: paygw-mpesa-slide 1.4s ease-in-out infinite;
+}
+
+.paygw-mpesa .paygw-mpesa-check,
+.paygw-mpesa .paygw-mpesa-cross {
+    width: 84px;
+    height: 84px;
+    margin-top: 0.5rem;
+}
+
+.paygw-mpesa .paygw-mpesa-check circle {
+    stroke: var(--mpesa-green);
+    stroke-width: 2.5;
+    fill: #e8f7ee;
+}
+
+.paygw-mpesa .paygw-mpesa-check path {
+    stroke: var(--mpesa-green);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: paygw-mpesa-draw 0.45s 0.15s ease-out forwards;
+}
+
+.paygw-mpesa .paygw-mpesa-cross circle {
+    stroke: var(--mpesa-red);
+    stroke-width: 2.5;
+    fill: #fdecea;
+}
+
+.paygw-mpesa .paygw-mpesa-cross path {
+    stroke: var(--mpesa-red);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+@keyframes paygw-mpesa-ring {
+    0% {
+        transform: scale(1);
+        opacity: 0.55;
+    }
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+@keyframes paygw-mpesa-buzz {
+    0%, 70%, 100% {
+        transform: rotate(0);
+    }
+    75% {
+        transform: rotate(-8deg);
+    }
+    80% {
+        transform: rotate(8deg);
+    }
+    85% {
+        transform: rotate(-6deg);
+    }
+    90% {
+        transform: rotate(4deg);
+    }
+}
+
+@keyframes paygw-mpesa-slide {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(290%);
+    }
+}
+
+@keyframes paygw-mpesa-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes paygw-mpesa-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .paygw-mpesa * {
+        animation: none !important;
+    }
+    .paygw-mpesa .paygw-mpesa-check path {
+        stroke-dashoffset: 0;
+    }
+}

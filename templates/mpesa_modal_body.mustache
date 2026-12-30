@@ -1,0 +1,97 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template paygw_mpesa/mpesa_modal_body
+
+    Body of the M-Pesa payment modal: phone entry, waiting for PIN, success and failure states.
+
+    Context variables required for this template:
+    * cost - formatted amount, e.g. "KES 1,500.00"
+    * description - what is being paid for
+    * simulator - whether the account runs in simulator mode
+    * uniqid - unique id
+
+    Example context (json):
+    {
+        "cost": "KES 1,500.00",
+        "description": "Enrolment in course Introduction to Business Studies",
+        "simulator": true,
+        "uniqid": "abc"
+    }
+}}
+<div class="paygw-mpesa" data-region="paygw-mpesa">
+    <div class="paygw-mpesa-summary">
+        <div class="paygw-mpesa-summary-text">
+            <span class="paygw-mpesa-label">{{#str}}payamount, paygw_mpesa, {{cost}}{{/str}}</span>
+            <span class="paygw-mpesa-description">{{description}}</span>
+        </div>
+        {{#pix}} img, paygw_mpesa, {{#str}}gatewayname, paygw_mpesa{{/str}} {{/pix}}
+    </div>
+
+    {{#simulator}}
+    <div class="paygw-mpesa-simulator" role="note">
+        <span class="badge">{{#str}}simulatorbadge, paygw_mpesa{{/str}}</span>
+        <span>{{#str}}simulatornote, paygw_mpesa{{/str}}</span>
+    </div>
+    {{/simulator}}
+
+    {{! Step 1: phone number. }}
+    <form class="paygw-mpesa-step" data-step="enter" novalidate>
+        <label for="paygw-mpesa-phone-{{uniqid}}" class="paygw-mpesa-field-label">{{#str}}phone, paygw_mpesa{{/str}}</label>
+        <div class="paygw-mpesa-phone">
+            <span class="paygw-mpesa-prefix" aria-hidden="true">🇰🇪</span>
+            <input type="tel" inputmode="tel" autocomplete="tel" class="form-control" id="paygw-mpesa-phone-{{uniqid}}"
+                   data-region="phone" placeholder="0712 345 678" maxlength="20" required
+                   aria-describedby="paygw-mpesa-phone-hint-{{uniqid}}">
+        </div>
+        <div class="paygw-mpesa-hint" id="paygw-mpesa-phone-hint-{{uniqid}}" data-region="phone-hint"
+             data-hint="{{#str}}phone_hint, paygw_mpesa{{/str}}">{{#str}}phone_hint, paygw_mpesa{{/str}}</div>
+        <button type="submit" class="btn paygw-mpesa-btn w-100" data-action="send">
+            <span data-region="send-label">{{#str}}sendrequest, paygw_mpesa{{/str}}</span>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" data-region="send-spinner"></span>
+        </button>
+    </form>
+
+    {{! Step 2: waiting for the PIN. }}
+    <div class="paygw-mpesa-step d-none" data-step="waiting" aria-live="polite">
+        <div class="paygw-mpesa-phone-anim" aria-hidden="true">
+            <span class="ring"></span><span class="ring ring-2"></span>
+            <svg viewBox="0 0 24 24" width="40" height="40"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18.2" r="1.1" fill="currentColor"/><rect x="8.6" y="5" width="6.8" height="9" rx="1" fill="currentColor" opacity=".18"/></svg>
+        </div>
+        <h3 class="paygw-mpesa-title">{{#str}}checkphone, paygw_mpesa{{/str}}</h3>
+        <p class="paygw-mpesa-text" data-region="waiting-text"></p>
+        <div class="paygw-mpesa-progress" aria-hidden="true"><span></span></div>
+        <p class="paygw-mpesa-status" data-region="waiting-status">{{#str}}status:pending, paygw_mpesa{{/str}}</p>
+        <button type="button" class="btn btn-link paygw-mpesa-link" data-action="change">{{#str}}changephone, paygw_mpesa{{/str}}</button>
+    </div>
+
+    {{! Step 3: success. }}
+    <div class="paygw-mpesa-step d-none" data-step="success" aria-live="assertive">
+        <svg class="paygw-mpesa-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M15 27l7 7 15-16"/></svg>
+        <h3 class="paygw-mpesa-title">{{#str}}paymentsuccess, paygw_mpesa{{/str}}</h3>
+        <p class="paygw-mpesa-text" data-region="success-text"></p>
+        <div class="paygw-mpesa-receipt d-none" data-region="receipt"></div>
+    </div>
+
+    {{! Step 4: failure. }}
+    <div class="paygw-mpesa-step d-none" data-step="failure" aria-live="assertive">
+        <svg class="paygw-mpesa-cross" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M18 18l16 16M34 18L18 34"/></svg>
+        <h3 class="paygw-mpesa-title">{{#str}}paymentfailed, paygw_mpesa{{/str}}</h3>
+        <p class="paygw-mpesa-text" data-region="failure-text"></p>
+        <button type="button" class="btn paygw-mpesa-btn w-100" data-action="retry">{{#str}}tryagain, paygw_mpesa{{/str}}</button>
+    </div>
+</div>
