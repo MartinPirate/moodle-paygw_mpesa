@@ -64,13 +64,13 @@ final class stk_push_request_test extends \basic_testcase {
 
     public function test_till_payload_uses_partyb_and_clips_texts(): void {
         $config = $this->config(['transactiontype' => 'CustomerBuyGoodsOnline', 'partyb' => '600100',
-            'accountreference' => 'UNICAF-KENYA-LONG']);
+            'accountreference' => 'DEMOCOLLEGE-KENYA-LONG']);
         $payload = stk_push_request::build($config, 10, '254110345678', 'https://x/cb', 'ignored',
             'A description that is too long', time());
         $this->assertSame('CustomerBuyGoodsOnline', $payload['TransactionType']);
         $this->assertSame('600100', $payload['PartyB']);
         $this->assertSame('174379', $payload['BusinessShortCode']);
-        $this->assertSame('UNICAF-KENYA', $payload['AccountReference']);
+        $this->assertSame('DEMOCOLLEGE-', $payload['AccountReference']);
         $this->assertSame(13, strlen($payload['TransactionDesc']));
     }
 
