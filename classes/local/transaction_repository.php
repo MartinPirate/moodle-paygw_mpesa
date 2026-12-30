@@ -24,7 +24,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class transaction_repository {
-
     /** Table name. */
     public const TABLE = 'paygw_mpesa_transactions';
 
@@ -33,7 +32,10 @@ class transaction_repository {
      *
      * @param \moodle_database $db
      */
-    public function __construct(private readonly \moodle_database $db) {
+    public function __construct(
+        /** @var \moodle_database Database connection. */
+        private readonly \moodle_database $db,
+    ) {
     }
 
     /**
@@ -120,10 +122,15 @@ class transaction_repository {
      * @return \stdClass[]
      */
     public function find_pending_created_before(int $createdbefore, int $limit): array {
-        return $this->db->get_records_select(self::TABLE,
+        return $this->db->get_records_select(
+            self::TABLE,
             'status = :status AND timecreated < :cutoff AND checkoutrequestid IS NOT NULL',
             ['status' => transaction_status::PENDING, 'cutoff' => $createdbefore],
-            'timecreated ASC', '*', 0, $limit);
+            'timecreated ASC',
+            '*',
+            0,
+            $limit
+        );
     }
 
     /**
@@ -134,7 +141,10 @@ class transaction_repository {
      * @return int
      */
     public function count_recent_for_user(int $userid, int $since): int {
-        return $this->db->count_records_select(self::TABLE, 'userid = :userid AND timecreated >= :since',
-            ['userid' => $userid, 'since' => $since]);
+        return $this->db->count_records_select(
+            self::TABLE,
+            'userid = :userid AND timecreated >= :since',
+            ['userid' => $userid, 'since' => $since]
+        );
     }
 }

@@ -34,14 +34,15 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\simulator::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\daraja\simulator_client::class)]
 final class simulator_test extends mpesa_testcase {
-
     public function test_simulated_flow_settles_through_callback_code(): void {
         $this->setup_fee_course(['environment' => 'simulator']);
         $this->setUser($this->student);
         $clock = $this->mock_clock_with_frozen();
 
-        $this->assertInstanceOf(simulator_client::class,
-            client_factory::create(\paygw_mpesa\local\account_config_loader::for_account($this->accountid)));
+        $this->assertInstanceOf(
+            simulator_client::class,
+            client_factory::create(\paygw_mpesa\local\account_config_loader::for_account($this->accountid))
+        );
         $result = external\initiate_payment::execute('enrol_fee', 'fee', (int) $this->instance->id, '0712345678');
         $this->assertSame('pending', $result['status']);
 

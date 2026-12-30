@@ -30,7 +30,6 @@ use paygw_mpesa\local\transaction_repository;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class reconcile_pending_payments extends \core\task\scheduled_task {
-
     /** Leave attempts younger than this to the callback. */
     public const GRACE_SECONDS = 90;
 

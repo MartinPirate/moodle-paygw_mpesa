@@ -29,7 +29,6 @@ use paygw_mpesa\local\stk_push_request;
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_push_request::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\gateway_config::class)]
 final class stk_push_request_test extends \basic_testcase {
-
     /**
      * Config fixture.
      *
@@ -44,8 +43,15 @@ final class stk_push_request_test extends \basic_testcase {
 
     public function test_paybill_payload(): void {
         $unix = gmmktime(7, 21, 15, 12, 30, 2026);
-        $payload = stk_push_request::build($this->config(), 1500, '254712345678', 'https://lms.example/cb?token=abc',
-            'Moodle 42', 'Course fee', $unix);
+        $payload = stk_push_request::build(
+            $this->config(),
+            1500,
+            '254712345678',
+            'https://lms.example/cb?token=abc',
+            'Moodle 42',
+            'Course fee',
+            $unix
+        );
 
         $this->assertSame([
             'BusinessShortCode' => '174379',
@@ -65,8 +71,15 @@ final class stk_push_request_test extends \basic_testcase {
     public function test_till_payload_uses_partyb_and_clips_texts(): void {
         $config = $this->config(['transactiontype' => 'CustomerBuyGoodsOnline', 'partyb' => '600100',
             'accountreference' => 'DEMOCOLLEGE-KENYA-LONG']);
-        $payload = stk_push_request::build($config, 10, '254110345678', 'https://x/cb', 'ignored',
-            'A description that is too long', time());
+        $payload = stk_push_request::build(
+            $config,
+            10,
+            '254110345678',
+            'https://x/cb',
+            'ignored',
+            'A description that is too long',
+            time()
+        );
         $this->assertSame('CustomerBuyGoodsOnline', $payload['TransactionType']);
         $this->assertSame('600100', $payload['PartyB']);
         $this->assertSame('174379', $payload['BusinessShortCode']);
@@ -96,7 +109,7 @@ final class stk_push_request_test extends \basic_testcase {
 
     public function test_config_never_leaks_secrets(): void {
         $config = $this->config(['consumersecret' => 'SUPERSECRET', 'passkey' => 'PASSKEYSECRET']);
-        $dump = print_r($config, true) . json_encode($config);
+        $dump = print_r($config, true) . json_encode($config); // phpcs:ignore moodle.PHP.ForbiddenFunctions.Found
         $this->assertStringNotContainsString('SUPERSECRET', $dump);
         $this->assertStringNotContainsString('PASSKEYSECRET', $dump);
     }

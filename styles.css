@@ -282,7 +282,9 @@
 }
 
 @keyframes paygw-mpesa-buzz {
-    0%, 70%, 100% {
+    0%,
+    70%,
+    100% {
         transform: rotate(0);
     }
     75% {
@@ -327,6 +329,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .paygw-mpesa * {
+        /* stylelint-disable-next-line declaration-no-important */
         animation: none !important;
     }
     .paygw-mpesa .paygw-mpesa-check path {

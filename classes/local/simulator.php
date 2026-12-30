@@ -31,7 +31,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class simulator {
-
     /** Seconds the simulated customer takes to "enter the PIN". */
     public const PIN_DELAY = 6;
 
@@ -84,8 +83,10 @@ final class simulator {
      * @return bool Whether a callback was fired.
      */
     public static function maybe_fire_callback(\stdClass $tx, int $now): bool {
-        if ($tx->status !== transaction_status::PENDING || $now - (int) $tx->timecreated < self::PIN_DELAY
-                || self::callback_is_lost($tx->phone)) {
+        if (
+            $tx->status !== transaction_status::PENDING || $now - (int) $tx->timecreated < self::PIN_DELAY
+                || self::callback_is_lost($tx->phone)
+        ) {
             return false;
         }
         $url = \cache::make('paygw_mpesa', 'simulator')->get(self::key($tx->checkoutrequestid));
@@ -93,8 +94,10 @@ final class simulator {
             return false; // Cache lost: the scheduled STK Push Query will settle it instead.
         }
         parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
-        [$status, ] = callback_handler::create()->handle(json_encode(self::callback_payload($tx, $now)),
-            (string) ($query['token'] ?? ''));
+        [$status, ] = callback_handler::create()->handle(
+            json_encode(self::callback_payload($tx, $now)),
+            (string) ($query['token'] ?? '')
+        );
         return $status === 200;
     }
 

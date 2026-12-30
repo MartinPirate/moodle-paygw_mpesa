@@ -36,7 +36,6 @@ use paygw_mpesa\local\gateway_config;
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\daraja\http_client::class)]
 final class http_client_test extends \advanced_testcase {
-
     /** @var array Requests sent. */
     private array $history = [];
 
@@ -77,8 +76,10 @@ final class http_client_test extends \advanced_testcase {
         $this->assertSame('ws_CO_1', $response['CheckoutRequestID']);
         /** @var Request $tokenrequest */
         $tokenrequest = $this->history[0]['request'];
-        $this->assertSame('https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials',
-            (string) $tokenrequest->getUri());
+        $this->assertSame(
+            'https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials',
+            (string) $tokenrequest->getUri()
+        );
         $this->assertSame('Basic ' . base64_encode('ck:cs'), $tokenrequest->getHeaderLine('Authorization'));
         $pushrequest = $this->history[1]['request'];
         $this->assertSame('https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest', (string) $pushrequest->getUri());

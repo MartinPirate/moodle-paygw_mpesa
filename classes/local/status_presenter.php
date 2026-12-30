@@ -24,7 +24,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class status_presenter {
-
     /**
      * External-function return structure.
      *
@@ -33,7 +32,10 @@ final class status_presenter {
     public static function structure(): \core_external\external_single_structure {
         return new \core_external\external_single_structure([
             'transactionid' => new \core_external\external_value(PARAM_INT, 'Transaction id'),
-            'status' => new \core_external\external_value(PARAM_ALPHA, 'initiating, pending, completed, failed, cancelled, expired or rejected'),
+            'status' => new \core_external\external_value(
+                PARAM_ALPHA,
+                'initiating, pending, completed, failed, cancelled, expired or rejected'
+            ),
             'final' => new \core_external\external_value(PARAM_BOOL, 'Whether the status will not change any more'),
             'message' => new \core_external\external_value(PARAM_TEXT, 'Message for the payer'),
             'phone' => new \core_external\external_value(PARAM_TEXT, 'Masked phone number'),

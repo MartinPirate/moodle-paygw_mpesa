@@ -36,7 +36,6 @@ require_once(__DIR__ . '/../fixtures/mpesa_testcase.php');
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\privacy\provider::class)]
 final class provider_test extends \paygw_mpesa\mpesa_testcase {
-
     protected function setUp(): void {
         parent::setUp();
         $this->setup_fee_course();

@@ -33,7 +33,6 @@ use paygw_mpesa\local\transaction_repository;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class get_payment_status extends external_api {
-
     /**
      * Parameters.
      *
@@ -53,8 +52,10 @@ class get_payment_status extends external_api {
      */
     public static function execute(int $transactionid): array {
         global $DB, $USER;
-        ['transactionid' => $transactionid] = self::validate_parameters(self::execute_parameters(),
-            ['transactionid' => $transactionid]);
+        ['transactionid' => $transactionid] = self::validate_parameters(
+            self::execute_parameters(),
+            ['transactionid' => $transactionid]
+        );
         self::validate_context(\context_system::instance());
 
         $repository = new transaction_repository($DB);
@@ -65,8 +66,10 @@ class get_payment_status extends external_api {
         }
 
         $config = account_config_loader::for_account((int) $tx->accountid);
-        if ($config && $config->is_simulator()
-                && simulator::maybe_fire_callback($tx, \core\di::get(\core\clock::class)->time())) {
+        if (
+            $config && $config->is_simulator()
+                && simulator::maybe_fire_callback($tx, \core\di::get(\core\clock::class)->time())
+        ) {
             $tx = $repository->get_for_user($transactionid, (int) $USER->id);
         }
         return status_presenter::present($tx);

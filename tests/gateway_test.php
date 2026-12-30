@@ -29,7 +29,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\gateway::class)]
 final class gateway_test extends mpesa_testcase {
-
     /**
      * Account gateway form for the fixture account.
      *
@@ -48,8 +47,10 @@ final class gateway_test extends mpesa_testcase {
         $this->setup_fee_course();
         $this->setAdminUser();
         $html = $this->form()->render();
-        foreach (['environment', 'consumerkey', 'consumersecret', 'transactiontype', 'shortcode', 'partyb', 'passkey',
-                'accountreference'] as $field) {
+        foreach (
+            ['environment', 'consumerkey', 'consumersecret', 'transactiontype', 'shortcode', 'partyb', 'passkey',
+                'accountreference'] as $field
+        ) {
             $this->assertStringContainsString('name="' . $field . '"', $html);
         }
         $this->assertStringContainsString('/payment/gateway/mpesa/callback.php', $html);
@@ -62,8 +63,12 @@ final class gateway_test extends mpesa_testcase {
         $form = $this->form();
 
         $errors = [];
-        gateway::validate_gateway_form($form, (object) ['enabled' => 1, 'environment' => 'sandbox', 'shortcode' => '12'],
-            [], $errors);
+        gateway::validate_gateway_form(
+            $form,
+            (object) ['enabled' => 1, 'environment' => 'sandbox', 'shortcode' => '12'],
+            [],
+            $errors
+        );
         $this->assertArrayHasKey('shortcode', $errors);
         $this->assertArrayHasKey('enabled', $errors);
 
@@ -81,8 +86,12 @@ final class gateway_test extends mpesa_testcase {
         $this->assertArrayHasKey('environment', $errors);
 
         $errors = [];
-        gateway::validate_gateway_form($form, (object) ['enabled' => 1, 'environment' => 'simulator', 'shortcode' => '174379'],
-            [], $errors);
+        gateway::validate_gateway_form(
+            $form,
+            (object) ['enabled' => 1, 'environment' => 'simulator', 'shortcode' => '174379'],
+            [],
+            $errors
+        );
         $this->assertSame([], $errors);
     }
 }

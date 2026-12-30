@@ -39,7 +39,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\get_payment_status::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\get_config_for_js::class)]
 final class payment_initiator_test extends mpesa_testcase {
-
     /** @var fake_daraja_client */
     private fake_daraja_client $client;
 
@@ -77,8 +76,17 @@ final class payment_initiator_test extends mpesa_testcase {
      * @return \stdClass
      */
     private function initiate(string $phone = '0712 345 678', float $cost = 1500): \stdClass {
-        return $this->initiator()->initiate($this->config(), $this->accountid, 'enrol_fee', 'fee', (int) $this->instance->id,
-            (int) $this->student->id, $cost, 'KES', $phone);
+        return $this->initiator()->initiate(
+            $this->config(),
+            $this->accountid,
+            'enrol_fee',
+            'fee',
+            (int) $this->instance->id,
+            (int) $this->student->id,
+            $cost,
+            'KES',
+            $phone
+        );
     }
 
     public function test_accepted_push_is_pending_with_checkout_id(): void {
@@ -105,7 +113,9 @@ final class payment_initiator_test extends mpesa_testcase {
     }
 
     public function test_rejected_push_marks_failed(): void {
-        $this->client->pushresponses[] = ['requestId' => 'r', 'errorCode' => '400.002.02', 'errorMessage' => 'Bad Request - Invalid PhoneNumber'];
+        $this->client->pushresponses[] = [
+            'requestId' => 'r', 'errorCode' => '400.002.02', 'errorMessage' => 'Bad Request - Invalid PhoneNumber',
+        ];
         $tx = $this->initiate();
         $this->assertSame(transaction_status::FAILED, $tx->status);
         $this->assertSame('Bad Request - Invalid PhoneNumber', $tx->resultdesc);
@@ -131,8 +141,17 @@ final class payment_initiator_test extends mpesa_testcase {
 
     public function test_non_kes_currency_is_refused(): void {
         $this->expectExceptionMessage(get_string('error:currency', 'paygw_mpesa'));
-        $this->initiator()->initiate($this->config(), $this->accountid, 'enrol_fee', 'fee', (int) $this->instance->id,
-            (int) $this->student->id, 10, 'USD', '0712345678');
+        $this->initiator()->initiate(
+            $this->config(),
+            $this->accountid,
+            'enrol_fee',
+            'fee',
+            (int) $this->instance->id,
+            (int) $this->student->id,
+            10,
+            'USD',
+            '0712345678'
+        );
     }
 
     public function test_rate_limit(): void {

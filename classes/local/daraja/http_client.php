@@ -31,7 +31,6 @@ use paygw_mpesa\local\gateway_config;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class http_client implements client {
-
     /** @var ClientInterface */
     private ClientInterface $http;
 
@@ -46,6 +45,7 @@ class http_client implements client {
      * @param \cache|null $cache Token cache; defaults to the paygw_mpesa/accesstokens definition.
      */
     public function __construct(
+        /** @var gateway_config Account config (must not be the simulator). */
         private readonly gateway_config $config,
         ?ClientInterface $http = null,
         ?\cache $cache = null,
@@ -81,14 +81,20 @@ class http_client implements client {
     }
 
     /**
-     * {@inheritDoc}
+     * Send an STK push (Lipa na M-Pesa Online) request.
+     *
+     * @param array $payload Daraja STK push payload.
+     * @return array Decoded Daraja response.
      */
     public function stk_push(array $payload): array {
         return $this->authorised_post('/mpesa/stkpush/v1/processrequest', $payload);
     }
 
     /**
-     * {@inheritDoc}
+     * Query the status of an STK push.
+     *
+     * @param array $payload Daraja STK query payload.
+     * @return array Decoded Daraja response.
      */
     public function stk_query(array $payload): array {
         return $this->authorised_post('/mpesa/stkpushquery/v1/query', $payload);

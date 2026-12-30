@@ -26,7 +26,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class gateway_config implements \JsonSerializable {
-
     /** Local simulator: no network calls, fakes the STK flow. */
     public const ENV_SIMULATOR = 'simulator';
     /** Safaricom Daraja sandbox. */
@@ -58,13 +57,21 @@ final class gateway_config implements \JsonSerializable {
      * @param string $accountreference Text shown on the customer's statement (max 12 chars).
      */
     public function __construct(
+        /** @var string One of the ENV_* constants. */
         public readonly string $environment,
+        /** @var string BusinessShortCode used for the password. */
         public readonly string $shortcode,
+        /** @var string Receiving number (paybill, or till number for Buy Goods). Defaults to the shortcode. */
         public readonly string $partyb,
+        /** @var string TYPE_PAYBILL or TYPE_TILL. */
         public readonly string $transactiontype,
+        /** @var string Daraja app consumer key. */
         private readonly string $consumerkey,
+        /** @var string Daraja app consumer secret. */
         private readonly string $consumersecret,
+        /** @var string Lipa na M-Pesa Online passkey. */
         private readonly string $passkey,
+        /** @var string Text shown on the customer's statement (max 12 chars). */
         public readonly string $accountreference = '',
     ) {
     }
@@ -172,7 +179,7 @@ final class gateway_config implements \JsonSerializable {
      *
      * @return array
      */
-    public function __debugInfo(): array {
+    public function __debugInfo(): array { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.MagicLikeMethod
         return $this->jsonSerialize();
     }
 

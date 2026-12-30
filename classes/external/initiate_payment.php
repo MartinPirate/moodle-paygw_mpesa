@@ -35,7 +35,6 @@ use paygw_mpesa\local\transaction_repository;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class initiate_payment extends external_api {
-
     /**
      * Parameters.
      *
@@ -61,21 +60,39 @@ class initiate_payment extends external_api {
      */
     public static function execute(string $component, string $paymentarea, int $itemid, string $phone): array {
         global $DB, $USER;
-        $params = self::validate_parameters(self::execute_parameters(),
-            ['component' => $component, 'paymentarea' => $paymentarea, 'itemid' => $itemid, 'phone' => $phone]);
+        $params = self::validate_parameters(
+            self::execute_parameters(),
+            ['component' => $component, 'paymentarea' => $paymentarea, 'itemid' => $itemid, 'phone' => $phone]
+        );
         self::validate_context(\context_system::instance());
 
         // Throws if the component does not offer this item, or M-Pesa is not enabled on its account.
         $payable = helper::get_payable($params['component'], $params['paymentarea'], $params['itemid']);
         $config = gateway_config::from_array(helper::get_gateway_configuration(
-            $params['component'], $params['paymentarea'], $params['itemid'], 'mpesa'));
-        $cost = helper::get_rounded_cost($payable->get_amount(), $payable->get_currency(),
-            helper::get_gateway_surcharge('mpesa'));
+            $params['component'],
+            $params['paymentarea'],
+            $params['itemid'],
+            'mpesa'
+        ));
+        $cost = helper::get_rounded_cost(
+            $payable->get_amount(),
+            $payable->get_currency(),
+            helper::get_gateway_surcharge('mpesa')
+        );
 
         $clock = \core\di::get(\core\clock::class);
         $initiator = new payment_initiator(client_factory::create($config), new transaction_repository($DB), $clock);
-        $tx = $initiator->initiate($config, $payable->get_account_id(), $params['component'], $params['paymentarea'],
-            $params['itemid'], (int) $USER->id, $cost, $payable->get_currency(), $params['phone']);
+        $tx = $initiator->initiate(
+            $config,
+            $payable->get_account_id(),
+            $params['component'],
+            $params['paymentarea'],
+            $params['itemid'],
+            (int) $USER->id,
+            $cost,
+            $payable->get_currency(),
+            $params['phone']
+        );
 
         return status_presenter::present($tx);
     }

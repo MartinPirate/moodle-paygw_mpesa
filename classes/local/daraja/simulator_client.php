@@ -27,9 +27,11 @@ use paygw_mpesa\local\simulator;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class simulator_client implements client {
-
     /**
-     * {@inheritDoc}
+     * Send an STK push (Lipa na M-Pesa Online) request.
+     *
+     * @param array $payload Daraja STK push payload.
+     * @return array Decoded Daraja response.
      */
     public function stk_push(array $payload): array {
         foreach (['BusinessShortCode', 'Password', 'Timestamp', 'Amount', 'PhoneNumber', 'CallBackURL'] as $field) {
@@ -50,7 +52,10 @@ class simulator_client implements client {
     }
 
     /**
-     * {@inheritDoc}
+     * Query the status of an STK push.
+     *
+     * @param array $payload Daraja STK query payload.
+     * @return array Decoded Daraja response.
      */
     public function stk_query(array $payload): array {
         global $DB;

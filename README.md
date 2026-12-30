@@ -1,5 +1,11 @@
 # M-Pesa payment gateway for Moodle (`paygw_mpesa`)
 
+**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Beta (0.1.0) · [![Moodle plugin CI](https://github.com/MartinPirate/moodle-paygw_mpesa/actions/workflows/moodle-ci.yml/badge.svg)](https://github.com/MartinPirate/moodle-paygw_mpesa/actions/workflows/moodle-ci.yml)
+
+**Status (beta):** the Daraja integration is covered by unit tests (mocked HTTP) and by the built-in
+simulator, which runs the real callback and settlement code. Run it against the Daraja sandbox with
+your own app before taking live payments.
+
 Students pay course fees from their phone with **Safaricom M-Pesa**. The gateway plugs into Moodle's core
 payment subsystem (`core_payment`), so it works with **Enrolment on payment** (`enrol_fee`) and any other
 plugin that charges through core payments.
@@ -59,20 +65,30 @@ is collected, matched to the right student and course, and the enrolment happens
 
 ## Requirements
 
-- Moodle 4.4 or later (developed and tested on 5.0.12), PHP 8.1+.
+- Moodle 4.5 LTS to 5.0 (developed and tested on 5.0.12), PHP 8.2+.
 - For live payments: a Safaricom Daraja app with Lipa na M-Pesa Online enabled, a paybill or till, its
-  passkey, and a site served over public HTTPS.
+  passkey, and a site served over public HTTPS. Simulator mode needs none of these.
 
 ## Install
 
+**From the Moodle plugins directory** (after approval): download the ZIP from
+<https://moodle.org/plugins/paygw_mpesa>, or install it from *Site administration > Plugins > Install plugins*.
+
+**From a ZIP**: download the latest release ZIP from
+<https://github.com/MartinPirate/moodle-paygw_mpesa/releases> and upload it under
+*Site administration > Plugins > Install plugins*. The ZIP holds a single `mpesa/` folder.
+
+**From Git**:
+
 ```bash
 cd /path/to/moodle
-git clone <this repo> payment/gateway/mpesa
+git clone https://github.com/MartinPirate/moodle-paygw_mpesa.git payment/gateway/mpesa
 php admin/cli/upgrade.php --non-interactive
 ```
 
-Or upload the zip under *Site administration > Plugins > Install plugins*. Then enable **M-Pesa** under
-*Site administration > Plugins > Payment gateways > Manage payment gateways*.
+Either way, finish the install at *Site administration > Notifications* (or with the CLI upgrade above).
+
+Then enable **M-Pesa** under *Site administration > Plugins > Payment gateways > Manage payment gateways*.
 
 ## Configuration
 
@@ -171,7 +187,19 @@ vendor/bin/phpunit --testsuite paygw_mpesa_testsuite
 - the gateway form and its validation;
 - the privacy provider.
 
-## License
+## Privacy
+
+The plugin stores each payment attempt (`paygw_mpesa_transactions`): the payer's user id, the phone
+number they typed, amount, status, Safaricom request ids, the M-Pesa receipt number and timestamps.
+The phone number and amount are sent to Safaricom (Daraja) to start the STK push; Safaricom is
+declared as an external location. Settled payments are exported and deleted through `core_payment`;
+failed or cancelled attempts are exported and deleted in the user context.
+
+## Issues and support
+
+Report bugs and feature requests at <https://github.com/MartinPirate/moodle-paygw_mpesa/issues>.
+
+## Licence
 
 GNU GPL v3 or later. See [LICENSE](LICENSE).
 

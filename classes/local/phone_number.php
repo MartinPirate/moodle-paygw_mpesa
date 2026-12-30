@@ -27,7 +27,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class phone_number {
-
     /**
      * Normalise a Kenyan mobile number.
      *

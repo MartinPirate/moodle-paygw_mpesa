@@ -29,12 +29,7 @@
 define('NO_DEBUG_DISPLAY', true);
 define('NO_MOODLE_COOKIES', true);
 
-$config = __DIR__ . '/../../../config.php';
-if (!file_exists($config)) {
-    // Development checkouts symlinked into payment/gateway/ resolve __DIR__ to the repo; use the served path.
-    $config = dirname($_SERVER['SCRIPT_FILENAME'], 4) . '/config.php';
-}
-require($config);
+require(__DIR__ . '/../../../config.php');
 
 header('Content-Type: application/json');
 

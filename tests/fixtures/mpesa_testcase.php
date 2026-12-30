@@ -32,7 +32,6 @@ require_once(__DIR__ . '/fake_daraja_client.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class mpesa_testcase extends \advanced_testcase {
-
     /** Raw callback token used by {@see create_pending()}. */
     protected const TOKEN = 'testtoken1234567890';
 
@@ -120,8 +119,12 @@ abstract class mpesa_testcase extends \advanced_testcase {
      * @param string $merchant
      * @return string
      */
-    protected function callback_json(string $checkout = 'ws_CO_TEST_1', int $resultcode = 0, float $amount = 1500,
-            string $merchant = 'MR-1'): string {
+    protected function callback_json(
+        string $checkout = 'ws_CO_TEST_1',
+        int $resultcode = 0,
+        float $amount = 1500,
+        string $merchant = 'MR-1'
+    ): string {
         $cb = [
             'MerchantRequestID' => $merchant,
             'CheckoutRequestID' => $checkout,

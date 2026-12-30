@@ -24,7 +24,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class callback_processor {
-
     /** No pending transaction has this CheckoutRequestID. */
     public const UNKNOWN = 'unknown';
     /** The per-attempt callback token was missing or wrong. */
@@ -37,7 +36,9 @@ class callback_processor {
      * @param transaction_finaliser $finaliser
      */
     public function __construct(
+        /** @var transaction_repository Repository. */
         private readonly transaction_repository $repository,
+        /** @var transaction_finaliser Finaliser. */
         private readonly transaction_finaliser $finaliser,
     ) {
     }
@@ -66,7 +67,11 @@ class callback_processor {
         if ($callback->resultcode === transaction_status::RESULT_SUCCESS) {
             return $this->finaliser->complete((int) $tx->id, $callback->amount, $callback->receipt, $callback->resultdesc);
         }
-        return $this->finaliser->fail((int) $tx->id, $callback->resultcode, $callback->resultdesc,
-            transaction_status::from_failure_code($callback->resultcode));
+        return $this->finaliser->fail(
+            (int) $tx->id,
+            $callback->resultcode,
+            $callback->resultdesc,
+            transaction_status::from_failure_code($callback->resultcode)
+        );
     }
 }

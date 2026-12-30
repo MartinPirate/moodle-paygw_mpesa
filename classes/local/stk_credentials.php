@@ -27,7 +27,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class stk_credentials {
-
     /** Daraja interprets timestamps in Kenyan time regardless of the server's timezone. */
     public const TIMEZONE = 'Africa/Nairobi';
 

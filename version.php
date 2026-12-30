@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'paygw_mpesa';
 $plugin->version   = 2026123000;
-$plugin->requires  = 2024042200; // Moodle 4.4 (needs \core\clock and \core\http_client).
+$plugin->requires  = 2024100700; // Moodle 4.5 LTS.
+$plugin->supported = [405, 500];
 $plugin->maturity  = MATURITY_BETA;
 $plugin->release   = '0.1.0';

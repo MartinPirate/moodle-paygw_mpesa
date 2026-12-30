@@ -28,13 +28,19 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
-    $settings->add(new admin_setting_heading('paygw_mpesa_settings', '',
-        get_string('pluginname_desc', 'paygw_mpesa')));
+    $settings->add(new admin_setting_heading(
+        'paygw_mpesa_settings',
+        '',
+        get_string('pluginname_desc', 'paygw_mpesa')
+    ));
 
     \core_payment\helper::add_common_gateway_settings($settings, 'paygw_mpesa');
 
-    $settings->add(new admin_setting_configduration('paygw_mpesa/expireafter',
+    $settings->add(new admin_setting_configduration(
+        'paygw_mpesa/expireafter',
         get_string('expireafter', 'paygw_mpesa'),
         get_string('expireafter_desc', 'paygw_mpesa'),
-        HOURSECS, MINSECS));
+        HOURSECS,
+        MINSECS
+    ));
 }

@@ -27,7 +27,6 @@ use paygw_mpesa\local\phone_number;
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\phone_number::class)]
 final class phone_number_test extends \basic_testcase {
-
     /**
      * Valid inputs.
      *
@@ -68,6 +67,8 @@ final class phone_number_test extends \basic_testcase {
     }
 
     /**
+     * Valid Kenyan numbers normalise to 2547XXXXXXXX / 2541XXXXXXXX.
+     *
      * @param string $input
      * @param string $expected
      */
@@ -77,6 +78,8 @@ final class phone_number_test extends \basic_testcase {
     }
 
     /**
+     * Invalid numbers are rejected.
+     *
      * @param string $input
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('invalid_provider')]

@@ -28,7 +28,6 @@ use paygw_mpesa\local\gateway_config;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class client_factory {
-
     /** @var client|null Test double. */
     private static ?client $testclient = null;
 

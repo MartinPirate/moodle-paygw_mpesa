@@ -27,7 +27,6 @@ use paygw_mpesa\local\daraja\daraja_exception;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class payment_initiator {
-
     /** Max STK pushes one user may start per window (stops prompt-spamming a phone). */
     public const RATE_LIMIT = 5;
     /** Rate-limit window in seconds. */
@@ -41,8 +40,11 @@ class payment_initiator {
      * @param \core\clock $clock
      */
     public function __construct(
+        /** @var client Daraja client (real, simulator or fake). */
         private readonly client $client,
+        /** @var transaction_repository Repository. */
         private readonly transaction_repository $repository,
+        /** @var \core\clock Clock. */
         private readonly \core\clock $clock,
     ) {
     }
@@ -62,8 +64,17 @@ class payment_initiator {
      * @return \stdClass The transaction row (status pending or failed).
      * @throws \moodle_exception For invalid input or configuration.
      */
-    public function initiate(gateway_config $config, int $accountid, string $component, string $paymentarea, int $itemid,
-            int $userid, float $cost, string $currency, string $phoneinput): \stdClass {
+    public function initiate(
+        gateway_config $config,
+        int $accountid,
+        string $component,
+        string $paymentarea,
+        int $itemid,
+        int $userid,
+        float $cost,
+        string $currency,
+        string $phoneinput
+    ): \stdClass {
         if ($currency !== 'KES') {
             throw new \moodle_exception('error:currency', 'paygw_mpesa');
         }
@@ -96,8 +107,15 @@ class payment_initiator {
             'callbacktoken' => hash('sha256', $token),
         ], $now);
 
-        $payload = stk_push_request::build($config, $amount, $msisdn, self::callback_url($token),
-            'Moodle ' . $tx->id, 'Course fee', $now);
+        $payload = stk_push_request::build(
+            $config,
+            $amount,
+            $msisdn,
+            self::callback_url($token),
+            'Moodle ' . $tx->id,
+            'Course fee',
+            $now
+        );
 
         try {
             $response = $this->client->stk_push($payload);

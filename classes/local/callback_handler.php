@@ -27,13 +27,15 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class callback_handler {
-
     /**
      * Constructor.
      *
      * @param callback_processor $processor
      */
-    public function __construct(private readonly callback_processor $processor) {
+    public function __construct(
+        /** @var callback_processor Processes validated callbacks. */
+        private readonly callback_processor $processor,
+    ) {
     }
 
     /**

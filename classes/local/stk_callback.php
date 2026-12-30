@@ -24,7 +24,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class stk_callback {
-
     /**
      * Constructor.
      *
@@ -37,12 +36,19 @@ final class stk_callback {
      * @param string|null $phone Only on success.
      */
     private function __construct(
+        /** @var string Merchantrequestid. */
         public readonly string $merchantrequestid,
+        /** @var string Checkoutrequestid. */
         public readonly string $checkoutrequestid,
+        /** @var int Resultcode. */
         public readonly int $resultcode,
+        /** @var string Resultdesc. */
         public readonly string $resultdesc,
+        /** @var ?float Only on success. */
         public readonly ?float $amount,
+        /** @var ?string Only on success. */
         public readonly ?string $receipt,
+        /** @var ?string Only on success. */
         public readonly ?string $phone,
     ) {
     }

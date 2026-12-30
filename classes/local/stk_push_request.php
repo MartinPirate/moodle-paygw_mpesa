@@ -24,7 +24,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class stk_push_request {
-
     /** Daraja limit for AccountReference. */
     public const MAX_ACCOUNT_REFERENCE = 12;
     /** Daraja limit for TransactionDesc. */
@@ -42,8 +41,15 @@ final class stk_push_request {
      * @param int $unixtime Request time.
      * @return array
      */
-    public static function build(gateway_config $config, int $amount, string $msisdn, string $callbackurl,
-            string $reference, string $description, int $unixtime): array {
+    public static function build(
+        gateway_config $config,
+        int $amount,
+        string $msisdn,
+        string $callbackurl,
+        string $reference,
+        string $description,
+        int $unixtime
+    ): array {
         if ($amount < 1) {
             throw new \coding_exception('M-Pesa amounts must be at least KES 1');
         }

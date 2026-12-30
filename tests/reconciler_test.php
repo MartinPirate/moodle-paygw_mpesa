@@ -38,7 +38,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\reconciler::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\task\reconcile_pending_payments::class)]
 final class reconciler_test extends mpesa_testcase {
-
     /** @var fake_daraja_client */
     private fake_daraja_client $client;
 
@@ -57,8 +56,13 @@ final class reconciler_test extends mpesa_testcase {
         global $DB;
         $clock = \core\di::get(\core\clock::class);
         $repo = new transaction_repository($DB);
-        return new reconciler($repo, new transaction_finaliser($DB, $repo, $clock),
-            fn(gateway_config $c) => $this->client, [account_config_loader::class, 'for_account'], $clock);
+        return new reconciler(
+            $repo,
+            new transaction_finaliser($DB, $repo, $clock),
+            fn(gateway_config $c) => $this->client,
+            [account_config_loader::class, 'for_account'],
+            $clock
+        );
     }
 
     public function test_query_success_completes_lost_callback(): void {
@@ -82,7 +86,9 @@ final class reconciler_test extends mpesa_testcase {
     public function test_query_failure_closes_attempt(): void {
         global $DB;
         $tx = $this->create_pending('ws_CO_TEST_1', 1500, time() - 600);
-        $this->client->queryresponses[] = ['ResponseCode' => '0', 'ResultCode' => '1032', 'ResultDesc' => 'Request cancelled by user'];
+        $this->client->queryresponses[] = [
+            'ResponseCode' => '0', 'ResultCode' => '1032', 'ResultDesc' => 'Request cancelled by user',
+        ];
 
         $stats = $this->reconciler()->run(90, 3600);
 

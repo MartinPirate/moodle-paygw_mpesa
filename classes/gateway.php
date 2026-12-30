@@ -26,7 +26,6 @@ use paygw_mpesa\local\gateway_config;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class gateway extends \core_payment\gateway {
-
     /**
      * M-Pesa settles in Kenyan shillings only.
      *
@@ -52,7 +51,12 @@ class gateway extends \core_payment\gateway {
         $mform->setDefault('environment', gateway_config::ENV_SIMULATOR);
         $mform->addHelpButton('environment', 'environment', 'paygw_mpesa');
 
-        $mform->addElement('text', 'consumerkey', get_string('consumerkey', 'paygw_mpesa'), ['size' => 50, 'autocomplete' => 'off']);
+        $mform->addElement(
+            'text',
+            'consumerkey',
+            get_string('consumerkey', 'paygw_mpesa'),
+            ['size' => 50, 'autocomplete' => 'off']
+        );
         $mform->setType('consumerkey', PARAM_RAW_TRIMMED);
         $mform->addHelpButton('consumerkey', 'consumerkey', 'paygw_mpesa');
 
@@ -78,15 +82,25 @@ class gateway extends \core_payment\gateway {
         $mform->setType('passkey', PARAM_RAW_TRIMMED);
         $mform->addHelpButton('passkey', 'passkey', 'paygw_mpesa');
 
-        $mform->addElement('text', 'accountreference', get_string('accountreference', 'paygw_mpesa'),
-            ['size' => 12, 'maxlength' => 12]);
+        $mform->addElement(
+            'text',
+            'accountreference',
+            get_string('accountreference', 'paygw_mpesa'),
+            ['size' => 12, 'maxlength' => 12]
+        );
         $mform->setType('accountreference', PARAM_TEXT);
         $mform->addHelpButton('accountreference', 'accountreference', 'paygw_mpesa');
 
         $callback = (new \moodle_url('/payment/gateway/mpesa/callback.php'))->out(false);
-        $mform->addElement('static', 'callbackurlinfo', get_string('callbackurl', 'paygw_mpesa'),
-            \html_writer::tag('code', s($callback)) . \html_writer::div(get_string('callbackurl_desc', 'paygw_mpesa'),
-                'form-text text-muted'));
+        $mform->addElement(
+            'static',
+            'callbackurlinfo',
+            get_string('callbackurl', 'paygw_mpesa'),
+            \html_writer::tag('code', s($callback)) . \html_writer::div(
+                get_string('callbackurl_desc', 'paygw_mpesa'),
+                'form-text text-muted'
+            )
+        );
     }
 
     /**
@@ -97,8 +111,12 @@ class gateway extends \core_payment\gateway {
      * @param array $files
      * @param array $errors
      */
-    public static function validate_gateway_form(\core_payment\form\account_gateway $form,
-            \stdClass $data, array $files, array &$errors): void {
+    public static function validate_gateway_form(
+        \core_payment\form\account_gateway $form,
+        \stdClass $data,
+        array $files,
+        array &$errors
+    ): void {
         $config = gateway_config::from_array((array) $data);
 
         if ($config->shortcode !== '' && !preg_match('/^\d{5,7}$/', $config->shortcode)) {
@@ -107,8 +125,10 @@ class gateway extends \core_payment\gateway {
         if (!empty($data->partyb) && !preg_match('/^\d{5,7}$/', $data->partyb)) {
             $errors['partyb'] = get_string('error:shortcode', 'paygw_mpesa');
         }
-        if ($config->environment === gateway_config::ENV_PRODUCTION
-                && !str_starts_with((new \moodle_url('/'))->out(false), 'https://')) {
+        if (
+            $config->environment === gateway_config::ENV_PRODUCTION
+                && !str_starts_with((new \moodle_url('/'))->out(false), 'https://')
+        ) {
             $errors['environment'] = get_string('error:httpsrequired', 'paygw_mpesa');
         }
         if (!empty($data->enabled) && !$config->is_complete()) {

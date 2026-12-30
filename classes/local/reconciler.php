@@ -32,7 +32,6 @@ use paygw_mpesa\local\daraja\daraja_exception;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class reconciler {
-
     /** Daraja errorCode while the customer has not answered yet. */
     public const STILL_PROCESSING = '500.001.1001';
 
@@ -52,10 +51,13 @@ class reconciler {
      * @param \core\clock $clock
      */
     public function __construct(
+        /** @var transaction_repository Repository. */
         private readonly transaction_repository $repository,
+        /** @var transaction_finaliser Finaliser. */
         private readonly transaction_finaliser $finaliser,
         callable $clientfor,
         callable $configfor,
+        /** @var \core\clock Clock. */
         private readonly \core\clock $clock,
     ) {
         $this->clientfor = \Closure::fromCallable($clientfor);

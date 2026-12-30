@@ -26,7 +26,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class log {
-
     /**
      * Write a warning to the PHP error log (silenced under PHPUnit to keep test output clean).
      *

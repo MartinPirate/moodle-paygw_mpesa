@@ -27,7 +27,6 @@ use paygw_mpesa\local\daraja\daraja_exception;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class fake_daraja_client implements client {
-
     /** @var array[] Payloads received by stk_push(). */
     public array $pushes = [];
     /** @var array[] Payloads received by stk_query(). */
@@ -38,7 +37,10 @@ class fake_daraja_client implements client {
     public array $queryresponses = [];
 
     /**
-     * {@inheritDoc}
+     * Send an STK push (Lipa na M-Pesa Online) request.
+     *
+     * @param array $payload Daraja STK push payload.
+     * @return array Decoded Daraja response.
      */
     public function stk_push(array $payload): array {
         $this->pushes[] = $payload;
@@ -52,12 +54,17 @@ class fake_daraja_client implements client {
     }
 
     /**
-     * {@inheritDoc}
+     * Query the status of an STK push.
+     *
+     * @param array $payload Daraja STK query payload.
+     * @return array Decoded Daraja response.
      */
     public function stk_query(array $payload): array {
         $this->queries[] = $payload;
-        return $this->next($this->queryresponses,
-            ['requestId' => 'x', 'errorCode' => '500.001.1001', 'errorMessage' => 'The transaction is being processed']);
+        return $this->next(
+            $this->queryresponses,
+            ['requestId' => 'x', 'errorCode' => '500.001.1001', 'errorMessage' => 'The transaction is being processed']
+        );
     }
 
     /**

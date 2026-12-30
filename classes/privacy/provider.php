@@ -37,11 +37,10 @@ use core_privacy\local\request\writer;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements
-        \core_privacy\local\metadata\provider,
-        \core_privacy\local\request\plugin\provider,
-        \core_privacy\local\request\core_userlist_provider,
-        paygw_provider {
-
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider,
+    paygw_provider {
     /** Table name. */
     private const TABLE = 'paygw_mpesa_transactions';
 
@@ -112,7 +111,8 @@ class provider implements
                FROM {context} ctx
                JOIN {' . self::TABLE . '} t ON t.userid = ctx.instanceid AND ctx.contextlevel = :contextlevel
               WHERE t.userid = :userid AND t.paymentid IS NULL',
-            ['contextlevel' => CONTEXT_USER, 'userid' => $userid]);
+            ['contextlevel' => CONTEXT_USER, 'userid' => $userid]
+        );
         return $contextlist;
     }
 
@@ -126,9 +126,11 @@ class provider implements
         if (!$context instanceof \context_user) {
             return;
         }
-        $userlist->add_from_sql('userid',
+        $userlist->add_from_sql(
+            'userid',
             'SELECT userid FROM {' . self::TABLE . '} WHERE userid = :userid AND paymentid IS NULL',
-            ['userid' => $context->instanceid]);
+            ['userid' => $context->instanceid]
+        );
     }
 
     /**
@@ -143,12 +145,17 @@ class provider implements
             if (!$context instanceof \context_user || (int) $context->instanceid !== $userid) {
                 continue;
             }
-            $records = $DB->get_records_select(self::TABLE, 'userid = :userid AND paymentid IS NULL',
-                ['userid' => $userid], 'timecreated ASC');
+            $records = $DB->get_records_select(
+                self::TABLE,
+                'userid = :userid AND paymentid IS NULL',
+                ['userid' => $userid],
+                'timecreated ASC'
+            );
             if ($records) {
                 writer::with_context($context)->export_data(
                     [get_string('gatewayname', 'paygw_mpesa'), get_string('privacy:unsettled', 'paygw_mpesa')],
-                    (object) ['transactions' => array_values(array_map([self::class, 'export_record'], $records))]);
+                    (object) ['transactions' => array_values(array_map([self::class, 'export_record'], $records))]
+                );
             }
         }
     }
@@ -161,8 +168,11 @@ class provider implements
     public static function delete_data_for_all_users_in_context(\context $context) {
         global $DB;
         if ($context instanceof \context_user) {
-            $DB->delete_records_select(self::TABLE, 'userid = :userid AND paymentid IS NULL',
-                ['userid' => $context->instanceid]);
+            $DB->delete_records_select(
+                self::TABLE,
+                'userid = :userid AND paymentid IS NULL',
+                ['userid' => $context->instanceid]
+            );
         }
     }
 
@@ -192,8 +202,11 @@ class provider implements
         if (!$context instanceof \context_user || !in_array((int) $context->instanceid, $userlist->get_userids())) {
             return;
         }
-        $DB->delete_records_select(self::TABLE, 'userid = :userid AND paymentid IS NULL',
-            ['userid' => $context->instanceid]);
+        $DB->delete_records_select(
+            self::TABLE,
+            'userid = :userid AND paymentid IS NULL',
+            ['userid' => $context->instanceid]
+        );
     }
 
     /**

@@ -24,7 +24,6 @@ namespace paygw_mpesa\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class account_config_loader {
-
     /**
      * Config for an account, or null when the account is deleted or M-Pesa is not enabled on it.
      *

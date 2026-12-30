@@ -30,7 +30,6 @@ use core_payment\helper;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class transaction_finaliser {
-
     /** Outcome when the row was already final. */
     public const DUPLICATE = 'duplicate';
 
@@ -42,8 +41,11 @@ class transaction_finaliser {
      * @param \core\clock $clock
      */
     public function __construct(
+        /** @var \moodle_database Db. */
         private readonly \moodle_database $db,
+        /** @var transaction_repository Repository. */
         private readonly transaction_repository $repository,
+        /** @var \core\clock Clock. */
         private readonly \core\clock $clock,
     ) {
     }
@@ -64,8 +66,11 @@ class transaction_finaliser {
                 $this->repository->update($tx->id, [
                     'status' => transaction_status::REJECTED,
                     'resultcode' => transaction_status::RESULT_SUCCESS,
-                    'resultdesc' => sprintf('Amount mismatch: expected KES %d, M-Pesa reported KES %s', $tx->amount,
-                        format_float($paidamount, 2, false)),
+                    'resultdesc' => sprintf(
+                        'Amount mismatch: expected KES %d, M-Pesa reported KES %s',
+                        $tx->amount,
+                        format_float($paidamount, 2, false)
+                    ),
                     'mpesareceipt' => $receipt,
                 ], $now);
                 log::warning("Transaction {$tx->id} rejected: paid amount does not match the requested amount");
@@ -75,8 +80,16 @@ class transaction_finaliser {
             // Payment row, our status and enrolment succeed or fail together.
             $dbtransaction = $this->db->start_delegated_transaction();
             try {
-                $paymentid = helper::save_payment((int) $tx->accountid, $tx->component, $tx->paymentarea, (int) $tx->itemid,
-                    (int) $tx->userid, (float) $tx->amount, $tx->currency, 'mpesa');
+                $paymentid = helper::save_payment(
+                    (int) $tx->accountid,
+                    $tx->component,
+                    $tx->paymentarea,
+                    (int) $tx->itemid,
+                    (int) $tx->userid,
+                    (float) $tx->amount,
+                    $tx->currency,
+                    'mpesa'
+                );
                 $this->repository->update($tx->id, [
                     'status' => transaction_status::COMPLETED,
                     'resultcode' => transaction_status::RESULT_SUCCESS,

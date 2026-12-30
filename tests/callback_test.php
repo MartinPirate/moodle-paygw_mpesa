@@ -35,7 +35,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_callback::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\transaction_finaliser::class)]
 final class callback_test extends mpesa_testcase {
-
     protected function setUp(): void {
         parent::setUp();
         $this->setup_fee_course();
@@ -95,8 +94,10 @@ final class callback_test extends mpesa_testcase {
         $this->assertSame(200, $status);
         $this->assertSame(0, $body['ResultCode']);
         $this->assertSame(1, $DB->count_records('payments'));
-        $this->assertSame(transaction_status::COMPLETED,
-            $DB->get_field('paygw_mpesa_transactions', 'status', ['checkoutrequestid' => 'ws_CO_TEST_1']));
+        $this->assertSame(
+            transaction_status::COMPLETED,
+            $DB->get_field('paygw_mpesa_transactions', 'status', ['checkoutrequestid' => 'ws_CO_TEST_1'])
+        );
     }
 
     public function test_unknown_checkout_id_is_ignored(): void {
@@ -152,17 +153,21 @@ final class callback_test extends mpesa_testcase {
             'not json' => ['<xml/>'],
             'no Body' => ['{"foo":1}'],
             'no checkout id' => ['{"Body":{"stkCallback":{"MerchantRequestID":"MR-1","ResultCode":0}}}'],
-            'bad checkout id' => ['{"Body":{"stkCallback":{"MerchantRequestID":"MR-1","CheckoutRequestID":"a b<","ResultCode":1}}}'],
+            'bad checkout id' => ['{"Body":{"stkCallback":{"MerchantRequestID":"MR-1","CheckoutRequestID":"a b<",'
+                . '"ResultCode":1}}}'],
             'non-numeric result' => ['{"Body":{"stkCallback":{"MerchantRequestID":"MR-1","CheckoutRequestID":"ws_CO_TEST_1",'
                 . '"ResultCode":"x"}}}'],
             'success without metadata' => ['{"Body":{"stkCallback":{"MerchantRequestID":"MR-1",'
                 . '"CheckoutRequestID":"ws_CO_TEST_1","ResultCode":0}}}'],
             'success without receipt' => ['{"Body":{"stkCallback":{"MerchantRequestID":"MR-1",'
-                . '"CheckoutRequestID":"ws_CO_TEST_1","ResultCode":0,"CallbackMetadata":{"Item":[{"Name":"Amount","Value":1500}]}}}}'],
+                . '"CheckoutRequestID":"ws_CO_TEST_1","ResultCode":0,'
+                . '"CallbackMetadata":{"Item":[{"Name":"Amount","Value":1500}]}}}}'],
         ];
     }
 
     /**
+     * Malformed callback payloads are rejected without changing the transaction.
+     *
      * @param string $body
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('malformed_provider')]

@@ -31,7 +31,6 @@ use paygw_mpesa\local\gateway_config;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class get_config_for_js extends external_api {
-
     /**
      * Parameters.
      *
@@ -55,7 +54,9 @@ class get_config_for_js extends external_api {
      */
     public static function execute(string $component, string $paymentarea, int $itemid): array {
         ['component' => $component, 'paymentarea' => $paymentarea, 'itemid' => $itemid] = self::validate_parameters(
-            self::execute_parameters(), ['component' => $component, 'paymentarea' => $paymentarea, 'itemid' => $itemid]);
+            self::execute_parameters(),
+            ['component' => $component, 'paymentarea' => $paymentarea, 'itemid' => $itemid]
+        );
         self::validate_context(\context_system::instance());
 
         $config = gateway_config::from_array(helper::get_gateway_configuration($component, $paymentarea, $itemid, 'mpesa'));
