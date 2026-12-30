@@ -29,6 +29,10 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @package    paygw_mpesa
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \paygw_mpesa\local\callback_handler
+ * @covers \paygw_mpesa\local\callback_processor
+ * @covers \paygw_mpesa\local\stk_callback
+ * @covers \paygw_mpesa\local\transaction_finaliser
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\callback_handler::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\callback_processor::class)]
@@ -169,6 +173,7 @@ final class callback_test extends mpesa_testcase {
      * Malformed callback payloads are rejected without changing the transaction.
      *
      * @param string $body
+     * @dataProvider malformed_provider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('malformed_provider')]
     public function test_malformed_payload_is_rejected(string $body): void {

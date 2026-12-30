@@ -34,6 +34,8 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @package    paygw_mpesa
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \paygw_mpesa\local\reconciler
+ * @covers \paygw_mpesa\task\reconcile_pending_payments
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\reconciler::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\task\reconcile_pending_payments::class)]

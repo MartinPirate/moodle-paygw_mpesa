@@ -33,6 +33,10 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @package    paygw_mpesa
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \paygw_mpesa\local\payment_initiator
+ * @covers \paygw_mpesa\external\initiate_payment
+ * @covers \paygw_mpesa\external\get_payment_status
+ * @covers \paygw_mpesa\external\get_config_for_js
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\payment_initiator::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\initiate_payment::class)]

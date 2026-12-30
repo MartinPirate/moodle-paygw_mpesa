@@ -24,6 +24,7 @@ use paygw_mpesa\local\stk_credentials;
  * @package    paygw_mpesa
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \paygw_mpesa\local\stk_credentials
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_credentials::class)]
 final class stk_credentials_test extends \basic_testcase {

@@ -30,6 +30,8 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @package    paygw_mpesa
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \paygw_mpesa\local\simulator
+ * @covers \paygw_mpesa\local\daraja\simulator_client
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\simulator::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\daraja\simulator_client::class)]

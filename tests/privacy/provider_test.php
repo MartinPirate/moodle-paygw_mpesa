@@ -33,6 +33,7 @@ require_once(__DIR__ . '/../fixtures/mpesa_testcase.php');
  * @package    paygw_mpesa
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \paygw_mpesa\privacy\provider
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\privacy\provider::class)]
 final class provider_test extends \paygw_mpesa\mpesa_testcase {

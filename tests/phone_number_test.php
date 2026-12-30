@@ -24,6 +24,7 @@ use paygw_mpesa\local\phone_number;
  * @package    paygw_mpesa
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \paygw_mpesa\local\phone_number
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\phone_number::class)]
 final class phone_number_test extends \basic_testcase {
@@ -71,6 +72,7 @@ final class phone_number_test extends \basic_testcase {
      *
      * @param string $input
      * @param string $expected
+     * @dataProvider valid_provider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('valid_provider')]
     public function test_valid_numbers_normalise(string $input, string $expected): void {
@@ -81,6 +83,7 @@ final class phone_number_test extends \basic_testcase {
      * Invalid numbers are rejected.
      *
      * @param string $input
+     * @dataProvider invalid_provider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('invalid_provider')]
     public function test_invalid_numbers_are_rejected(string $input): void {
