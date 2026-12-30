@@ -27,6 +27,10 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\payment_initiator::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\initiate_payment::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\get_payment_status::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\get_config_for_js::class)]
 /**
  * Tests for starting an STK push, and the external functions around it.
  *
@@ -38,10 +42,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @covers \paygw_mpesa\external\get_payment_status
  * @covers \paygw_mpesa\external\get_config_for_js
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\payment_initiator::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\initiate_payment::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\get_payment_status::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\external\get_config_for_js::class)]
 final class payment_initiator_test extends mpesa_testcase {
     /** @var fake_daraja_client */
     private fake_daraja_client $client;

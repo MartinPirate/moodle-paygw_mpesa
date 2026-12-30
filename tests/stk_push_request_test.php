@@ -19,6 +19,8 @@ namespace paygw_mpesa;
 use paygw_mpesa\local\gateway_config;
 use paygw_mpesa\local\stk_push_request;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_push_request::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\gateway_config::class)]
 /**
  * Tests for the STK push payload.
  *
@@ -28,8 +30,6 @@ use paygw_mpesa\local\stk_push_request;
  * @covers \paygw_mpesa\local\stk_push_request
  * @covers \paygw_mpesa\local\gateway_config
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_push_request::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\gateway_config::class)]
 final class stk_push_request_test extends \basic_testcase {
     /**
      * Config fixture.

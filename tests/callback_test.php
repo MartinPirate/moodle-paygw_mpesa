@@ -23,6 +23,10 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\callback_handler::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\callback_processor::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_callback::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\transaction_finaliser::class)]
 /**
  * Tests for the callback endpoint logic (parse, match, settle, idempotency).
  *
@@ -34,10 +38,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @covers \paygw_mpesa\local\stk_callback
  * @covers \paygw_mpesa\local\transaction_finaliser
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\callback_handler::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\callback_processor::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_callback::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\transaction_finaliser::class)]
 final class callback_test extends mpesa_testcase {
     protected function setUp(): void {
         parent::setUp();

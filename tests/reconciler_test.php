@@ -28,6 +28,8 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\reconciler::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\task\reconcile_pending_payments::class)]
 /**
  * Tests for the STK Push Query fallback.
  *
@@ -37,8 +39,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @covers \paygw_mpesa\local\reconciler
  * @covers \paygw_mpesa\task\reconcile_pending_payments
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\reconciler::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\task\reconcile_pending_payments::class)]
 final class reconciler_test extends mpesa_testcase {
     /** @var fake_daraja_client */
     private fake_daraja_client $client;

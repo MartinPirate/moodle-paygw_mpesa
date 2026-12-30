@@ -27,6 +27,7 @@ use paygw_mpesa\local\daraja\daraja_exception;
 use paygw_mpesa\local\daraja\http_client;
 use paygw_mpesa\local\gateway_config;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\daraja\http_client::class)]
 /**
  * Tests for the real Daraja HTTP client, driven by Guzzle's MockHandler (no network).
  *
@@ -35,7 +36,6 @@ use paygw_mpesa\local\gateway_config;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \paygw_mpesa\local\daraja\http_client
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\daraja\http_client::class)]
 final class http_client_test extends \advanced_testcase {
     /** @var array Requests sent. */
     private array $history = [];

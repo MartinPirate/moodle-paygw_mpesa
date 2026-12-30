@@ -20,6 +20,7 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\gateway::class)]
 /**
  * Tests for the gateway class: currencies, account form and its validation.
  *
@@ -28,7 +29,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \paygw_mpesa\gateway
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\gateway::class)]
 final class gateway_test extends mpesa_testcase {
     /**
      * Account gateway form for the fixture account.

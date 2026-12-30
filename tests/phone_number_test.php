@@ -18,6 +18,7 @@ namespace paygw_mpesa;
 
 use paygw_mpesa\local\phone_number;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\phone_number::class)]
 /**
  * Tests for Kenyan phone normalisation.
  *
@@ -26,7 +27,6 @@ use paygw_mpesa\local\phone_number;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \paygw_mpesa\local\phone_number
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\phone_number::class)]
 final class phone_number_test extends \basic_testcase {
     /**
      * Valid inputs.

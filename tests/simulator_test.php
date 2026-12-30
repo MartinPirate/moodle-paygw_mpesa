@@ -24,6 +24,8 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\simulator::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\daraja\simulator_client::class)]
 /**
  * Tests for the local simulator mode.
  *
@@ -33,8 +35,6 @@ require_once(__DIR__ . '/fixtures/mpesa_testcase.php');
  * @covers \paygw_mpesa\local\simulator
  * @covers \paygw_mpesa\local\daraja\simulator_client
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\simulator::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\daraja\simulator_client::class)]
 final class simulator_test extends mpesa_testcase {
     public function test_simulated_flow_settles_through_callback_code(): void {
         $this->setup_fee_course(['environment' => 'simulator']);

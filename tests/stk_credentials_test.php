@@ -18,6 +18,7 @@ namespace paygw_mpesa;
 
 use paygw_mpesa\local\stk_credentials;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_credentials::class)]
 /**
  * Tests for timestamp and password generation.
  *
@@ -26,7 +27,6 @@ use paygw_mpesa\local\stk_credentials;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \paygw_mpesa\local\stk_credentials
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_mpesa\local\stk_credentials::class)]
 final class stk_credentials_test extends \basic_testcase {
     public function test_timestamp_is_east_africa_time(): void {
         // 2026-12-30 07:21:15 UTC is 10:21:15 in Nairobi (UTC+3, no DST).
